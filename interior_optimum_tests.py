@@ -1,4 +1,4 @@
-"""Footnote 10: numerical check that the social optimum is interior for intermediate theta.
+"""Footnote 11: numerical check that the social optimum is interior for intermediate theta.
 
 Protocol: N_INSTANCES random connected networks with 4 to 6 agents; every agent with at least
 two neighbors draws its rule at random among arithmetic mean, minimum and maximum; marginal

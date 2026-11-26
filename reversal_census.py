@@ -1,4 +1,4 @@
-"""Footnote 9: census of reversals under arithmetic-mean rules (Proposition 6(iii)).
+"""Footnote 10: census of reversals under arithmetic-mean rules (Proposition 6(iii)).
 
 For every connected, irregular graph with 3 to 7 nodes (networkx graph atlas), a profile of
 marginal benefits with a > 0 exists for which (Q*)'(0) and Q*(inf) - Q*(0) are non-zero with
