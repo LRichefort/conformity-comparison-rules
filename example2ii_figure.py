@@ -6,12 +6,13 @@ Interior equilibrium conditions (a > 0):
 where the center's reference is the power mean of order beta of the peripheral
 agents' consumption, and each peripheral agent takes the center as reference.
 
-Output: example2ii_plot.png (Figure 1) and the numbers quoted in Example 2(ii).
+Output (PNG, PDF and EPS versions): example2ii_plot.png (Figure 1) and the numbers quoted in Example 2(ii).
 """
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+matplotlib.rcParams.update({'pdf.fonttype': 42, 'ps.fonttype': 42, 'axes.labelsize': 13, 'xtick.labelsize': 11, 'ytick.labelsize': 11, 'axes.labelpad': 8})
 from scipy.optimize import root
 
 # Parameters
@@ -93,3 +94,5 @@ ax[1].grid(alpha=0.3)
 
 plt.tight_layout()
 plt.savefig("example2ii_plot.png", dpi=200)
+plt.savefig("example2ii_plot.pdf")   # vector version for the journal
+plt.savefig("example2ii_plot.eps")

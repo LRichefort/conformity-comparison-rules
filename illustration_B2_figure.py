@@ -2,7 +2,7 @@
 
 Code index i corresponds to agent i+1 in the paper; EDGES are in code indices.
 Rules: agents 1 and 3 max-oriented, agents 2 and 4 min-oriented (agent 5 has one neighbor).
-Output: strong_nonmono_plot_v2.png (Figure B1) and the numbers quoted in Illustration B2.
+Output (PNG, PDF and EPS versions): strong_nonmono_plot_v2.png (Figure B1) and the numbers quoted in Illustration B2.
 Equilibrium: (1+gamma+theta) q_i + gamma Q - theta * ref_i = alpha_i, solved by iterating
 on the argmax/argmin neighbors (policy iteration), warm-started along theta.
 """
@@ -10,6 +10,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+matplotlib.rcParams.update({'pdf.fonttype': 42, 'ps.fonttype': 42, 'axes.labelsize': 13, 'xtick.labelsize': 11, 'ytick.labelsize': 11, 'axes.labelpad': 8})
 
 EDGES = [(0, 2), (0, 3), (0, 1), (1, 3), (1, 2), (3, 4)]
 RULES = ['max', 'min', 'max', 'min', 'mean']
@@ -59,3 +60,5 @@ ax[1].plot(thetas[1:], d[1:], color="#1f77b4"); ax[1].set_xscale("log")
 ax[1].axhline(0, color="gray", lw=0.8); ax[1].axhline(d[-1], color="k", ls="--", lw=0.9)
 ax[1].set_xlabel(r"$\theta$ (log scale)"); ax[1].grid(alpha=0.3)
 plt.tight_layout(); plt.savefig("strong_nonmono_plot_v2.png", dpi=200)
+plt.savefig("strong_nonmono_plot_v2.pdf")   # vector version for the journal
+plt.savefig("strong_nonmono_plot_v2.eps")

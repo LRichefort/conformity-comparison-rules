@@ -1,6 +1,7 @@
 """Checks the closed forms and the numbers quoted in the text that are not covered by the
 figure scripts: five-agent path (Section 5.2), Example 1, Example 2(i), the examples of
-Section 5.3, Illustration B1 and the value of Lambda in Illustration B2.
+Section 5.3, Illustration B1, the value of Lambda and the exact limit -4/K in Illustration B2,
+and the monotone decrease of Q* with an arithmetic center in Example 2(ii).
 Every check is an assertion; the script prints "all checks passed" at the end.
 """
 import numpy as np
@@ -106,6 +107,13 @@ L = sum((max(alpha[j] for j in nb2[i]) if rl[i] == "max" else min(alpha[j] for j
 close(L, 10, 1e-9)
 K = 1 + g * 6
 close(L / ((1 + g) * K), 9.33, 5e-3)
+# exact strong-conformity limit: phi solves T(phi) - phi = 4 (Theorem 1 argument, assuming consensus)
+phi = np.array([6, 9, 7, 0, -2.0])
+for i in range(5):
+    dd = phi[nb2[i]] - phi[i]
+    rho = dd.max() if rl[i] == "max" else dd.min() if rl[i] == "min" else dd.mean()
+    close(alpha[i] + rho, 4, 1e-12)
+close(-4 / K, -3.77145, 1e-5)
 
 # ---- Proposition 5 without any uniqueness assumption
 # (a) exact identity K (Q*(theta) - Q*(0)) = theta (sum_i qtilde_i(q*) - Q*(theta)), mixed rules, several theta
@@ -135,5 +143,12 @@ d0 = g * n * alpha.mean() / K
 Lam = (alpha[1] - alpha[0]) + (min(alpha[0], alpha[2]) - alpha[1]) + (alpha[1] - alpha[2])
 Q0, dQ, _ = Qpath(star3, ["mean", "min", "mean"], alpha, g)
 close(dQ, Lam / ((1 + g) * K), 1e-5)
+
+# ---- Example 2(ii) with an ARITHMETIC center: Q* only falls
+alpha = np.array([1, 1, 12, 12, 1, 3.0]); g = 0.0125
+star6 = [np.arange(1, 6)] + [np.array([0])] * 5
+Qs = np.array([equilibrium(t, star6, ["mean"] * 6, alpha, g).sum()
+               for t in np.concatenate([[0.0], np.geomspace(1e-4, 1e5, 1500)])])
+assert np.all(np.diff(Qs) <= 1e-9) and Qs[-1] < Qs[0]
 
 print("all checks passed")

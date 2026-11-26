@@ -6,7 +6,7 @@ benefits and gamma are drawn at random and kept only if a > 0 and the planner's 
 theta = 0 is interior, alpha_min > 2*gamma*n*alpha_bar/(1+2*gamma*n). For each instance and each
 theta in THETAS, the planner's problem max_{q >= 0} W(q; theta) is solved from many starting
 points (random starts, the consensus allocation, the theta = 0 solution), and the best
-allocation found is declared interior if its smallest coordinate exceeds INTERIOR_TOL.
+allocation found (the objective is non-smooth under min/max rules: numerical evidence, not a proof) is declared interior if its smallest coordinate exceeds INTERIOR_TOL.
 N_INSTANCES * len(THETAS) = 285 tests with the default settings.
 Reports the number of tests and the number of boundary optima found.
 """
@@ -58,13 +58,14 @@ def planner(theta, n, nbrs, rules, alpha, gamma):
     starts = [np.full(n, vhat), q_zero] + [rng.uniform(0, qmax, n) for _ in range(N_STARTS)]
     best = None
     for x0 in starts:
-        f = lambda q: -welfare(q, theta, alpha, gamma, nbrs, rules)
+        f = lambda q: -welfare(np.clip(q, 0, None), theta, alpha, gamma, nbrs, rules)
         r = minimize(f, x0, method="L-BFGS-B", bounds=[(0, 2 * qmax)] * n)
-        r = minimize(f, r.x, method="Nelder-Mead",
+        r = minimize(f, r.x, method="Nelder-Mead", bounds=[(0, 2 * qmax)] * n,
                      options={"xatol": 1e-10, "fatol": 1e-13, "maxiter": 4000})
         x = np.clip(r.x, 0, None)
-        if best is None or -r.fun > best[0]:
-            best = (-r.fun, x)
+        val = welfare(x, theta, alpha, gamma, nbrs, rules)   # value at the feasible point
+        if best is None or val > best[0]:
+            best = (val, x)
     return best
 
 
