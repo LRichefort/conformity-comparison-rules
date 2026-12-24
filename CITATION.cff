@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: 'Replication code for "Who Sets the Norm in the Commons?"'
+type: software
+authors:
+  - family-names: Richefort
+    given-names: Lionel
+    orcid: "https://orcid.org/0009-0008-9323-6747"
+    affiliation: "LEMNA, Nantes Université"
+  - family-names: Pedehour
+    given-names: Pauline
+    orcid: "https://orcid.org/0000-0001-7601-209X"
+    affiliation: "GRANEM, Université d'Angers"
+version: 2.0.0
+date-released: "2026-12-24"
+license: MIT
+repository-code: "https://github.com/LRichefort/conformity-comparison-rules"
+keywords:
+  - common-pool resources
+  - social norms
+  - conformity
+  - network games
