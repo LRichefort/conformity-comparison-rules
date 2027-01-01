@@ -3,33 +3,33 @@
 Lionel Richefort and Pauline Pedehour. Code for the figures and numerical results of the paper.
 This is a theoretical study: no external data are used.
 
-| Script | What it does |
+| File | What it does |
 |---|---|
-| `common.py` | Networks, parameters and equilibrium solver shared by the other scripts (not run on its own). |
-| `figures_norm.py` | Writes `fig_core.pdf`, `fig_villages.pdf` and `fig_weights.pdf`. The values printed in `fig_core.pdf` are typed in the script and checked by `verify_norm.py`. |
-| `figure_canal.py` | Writes `design_plot.pdf` (total use and welfare on the canal). |
-| `text_numbers.py` | Checks the numbers quoted in the text: canal benchmarks, Table 1, Proposition 4, two villages. |
-| `verify_norm.py` | Numerical checks of Theorem 2 and Proposition 3 on random networks, canal weights, footnote example. |
-
-The folder `figures/` holds copies of the figures of the paper.
+| `common.py` | Networks, parameters and solvers shared by the other scripts (not run on its own). |
+| `figures_norm.py` | Writes `figures/fig_core.pdf` and `fig_villages.pdf` (Figures 1 and 2). |
+| `figure_fishery.py` | Writes `figures/fig_fishery.pdf` (Figure 3, the lake fishery of Example 2). |
+| `text_numbers.py` | Checks the numbers quoted in the text: canal, Table 1, Examples 1 and 2, Sections 5 and 6. The values printed in Figure 1 are among them. |
+| `verify_norm.py` | Checks Theorems 1 to 3, Corollary 1 and Propositions 2 to 7 on random networks. |
 
 ## Usage
 
 ```
 pip install -r requirements.txt
 python figures_norm.py
-python figure_canal.py
+python figure_fishery.py
 python text_numbers.py
 python verify_norm.py
 ```
 
-Run the commands from this folder. Tested with Python 3.12, numpy 2.5.4, scipy 1.18.1,
-matplotlib 3.11.2 and networkx 3.7.
+The last two scripts stop with an error if a check fails; each takes a few minutes at most.
+The random networks are generated with fixed seeds. Numerical checks illustrate the results; they do not prove them.
+
+Tested with Python 3.12.3; the package versions are pinned in `requirements.txt`.
 
 ## Versions
 
-Version 2.0.0 matches the paper "Who Sets the Norm in the Commons?". Versions 1.x accompany an earlier
-paper, "Conformity, Comparison Rules, and Congestion", and remain available in the releases.
+Version 3.0.0 matches the current version of the paper. Version 2.0.0 accompanies an earlier draft, and
+versions 1.x an earlier paper, "Conformity, Comparison Rules, and Congestion"; they remain available in the releases.
 
 ## License
 
