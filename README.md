@@ -28,7 +28,8 @@ Tested with Python 3.12.3; the package versions are pinned in `requirements.txt`
 
 ## Versions
 
-Version 3.0.0 matches the current version of the paper. Version 2.0.0 accompanies an earlier draft, and
+Version 3.1.0 matches the current version of the paper. It adds checks for Theorem 3 and for the example that follows it.
+Version 3.0.0 accompanies the preceding draft. Version 2.0.0 accompanies an earlier draft, and
 versions 1.x an earlier paper, "Conformity, Comparison Rules, and Congestion"; they remain available in the releases.
 
 ## License

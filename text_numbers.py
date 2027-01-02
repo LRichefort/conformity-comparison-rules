@@ -104,6 +104,10 @@ check("guaranteed bound at theta=100", N*c/K + (1+G)*h.sum()/(K*100), 25.78)
 print("--- two villages (Example 1) ---")
 q = eq(V, ["mean"]*8, V_A, 0.05, INF); check("average: c", q.mean()*(1+0.05*9), 8.5)
 q = eq(V, ["med"]*8, V_A, 0.05, INF); check("median: gap", q[:4].min()-q[4:].max(), 2.86)
+# After Theorem 3: with median users elsewhere, a frugal decisive pair does not reach the bound
+q = eq(V, ["med"]*6 + ["min"]*2, V_A, 0.05, INF)
+check("median, farmers 7 and 8 frugal: total use", q.sum(), 45.52)
+check("bound n c_min / K", 8*6.5/(1+0.05*9), 35.86)
 assert 22 < 100*((sum(V_A)/1.45)/(sum(V_A)/(1+2*.05*8))-1) < 27     # "about a quarter"
 
 print("--- lake fishery (Example 2) ---")

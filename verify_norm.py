@@ -166,6 +166,33 @@ for _ in range(150):
     assert np.abs(V - best).max() < 1e-4
 passed("Theorem 3(i) and (iii) with links removed")
 
+# Theorem 3(ii) and (iii) when the other users follow smooth rules (power means) or are frugal
+def mixed_eq(N, al, k, power, theta, g):
+    """power[i] is None for a frugal user, else the exponent of his power mean."""
+    q = al/(1 + g*(len(al) + 1))
+    for _ in range(400000):
+        R = np.array([q[N[i]].min() if power[i] is None else np.mean(q[N[i]]**power[i])**(1/power[i])
+                      for i in range(len(al))])
+        new = (al - g*(q.sum() - q) + theta*k*R)/(1 + 2*g + theta*k)
+        if np.abs(new - q).max() < 1e-11:
+            return new
+        q = new
+    raise RuntimeError("no convergence")
+
+for _ in range(20):
+    n, N, al, k, _D = draw(low=8, high=10)
+    g = .02; best, cyc = decisive(N, al, k)
+    power = [None if rng.random() < .4 else rng.choice([-1., 1., 2.]) for i in range(n)]
+    changed = list(power); cut = [list(x) for x in N]
+    for pos, i in enumerate(cyc):
+        changed[i] = None                                 # (ii): frugal members
+        cut[i] = [cyc[(pos + 1) % len(cyc)]]              # (iii): keep only the next link
+    for net, rules in ((N, changed), (cut, power)):
+        near = [np.abs(mixed_eq(net, al, k, rules, theta, g)*(1 + g*(n + 1)) - best).max()
+                for theta in (100, 1000)]
+        assert near[1] < 0.02 and near[1] <= near[0] + 1e-8, near
+passed("Theorem 3(ii)-(iii) with smooth or frugal users outside the cycle")
+
 # Theorem 3(v): over ALL policies (average or frugal, any observed sets), at least m users change
 for m in (2, 3, 4):
     N = [[(i + 1) % m, m] for i in range(m)] + [[0]]; al = [1]*m + [2]; n = m + 1

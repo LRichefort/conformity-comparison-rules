@@ -11,8 +11,8 @@ authors:
     given-names: Pauline
     orcid: "https://orcid.org/0000-0001-7601-209X"
     affiliation: "GRANEM, Université d'Angers"
-version: 3.0.0
-date-released: "2027-01-01"
+version: 3.1.0
+date-released: "2027-01-02"
 license: MIT
 repository-code: "https://github.com/LRichefort/conformity-comparison-rules"
 keywords:
